@@ -1,4 +1,4 @@
-modules = ["nodejs-24"]
+modules = ["nodejs-24", "postgresql-16"]
 
 [deployment]
 router = "application"
@@ -18,3 +18,19 @@ expertMode = true
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 20000
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+AUTH_SECRET = "52164a34e6d92c87050241a66501067fa79225b54e20a449f486bbe165aeb6d9"
+NEXT_PUBLIC_APP_NAME = "Mentzer HD Tracker"
+
+[userenv.production]
+NEXTAUTH_URL = "https://mentzer-architecture-foundation.replit.app"
+AUTH_TRUST_HOST = "true"
+
+[userenv.development]
+NEXTAUTH_URL = "https://ff36db20-c0bc-4fa3-9773-2c2314e660ba-00-37if6tho8qc30.worf.replit.dev"

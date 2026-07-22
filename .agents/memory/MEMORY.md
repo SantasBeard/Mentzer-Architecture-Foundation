@@ -1,0 +1,8 @@
+- [Workout system architecture](workout-system.md) — full workout CRUD shipped: Prisma models, services, REST API, React Hook Form builder with nested field arrays
+- [Prisma type safety pattern](prisma-typing.md) — use `Prisma.ModelGetPayload<{ include: typeof INCLUDE_CONST }>` for serializer typing; avoid manual `NonNullable<unknown>` on exercise/include fields
+- [Pre-existing TS errors](preexisting-ts-errors.md) — calendar, carousel, chart, drawer, input-otp, resizable shadcn components have missing peer package errors; these are scaffold leftovers, not regressions
+- [Intelligence engines](intelligence-engines.md) — Recovery Engine (exponential fatigue decay) and Progression Engine (Epley e1RM) shipped as pure services; dashboard wired server-side
+- [Analytics platform](analytics-platform.md) — full analytics engine, charts (recharts), 3 pages (/analytics, /analytics/exercises, /analytics/exercises/[id]); recovery history uses self-contained inline decay (private helpers not exported)
+- [Sprint 4 production readiness](sprint4-production.md) — billing, notifications, settings, security, error boundaries, rate limiting, env validation, architecture docs shipped
+- [Chapa billing integration](chapa-billing.md) — Stripe replaced with Chapa (Ethiopia); tx_ref pattern, webhook verify flow, secrets needed to activate
+- [Vitest + RTL jsdom gotchas](vitest-jsdom-gotchas.md) — env docblock required, vi.unstubAllGlobals nukes document, hoisted mocks, no double-cleanup, Playwright Nix Chromium path

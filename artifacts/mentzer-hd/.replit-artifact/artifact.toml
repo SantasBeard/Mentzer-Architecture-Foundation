@@ -1,0 +1,22 @@
+kind = "web"
+previewPath = "/"
+title = "Mentzer HD Tracker"
+version = "1.0.0"
+id = "artifacts/mentzer-hd"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19030
+
+[services.development]
+run = "pnpm --filter @workspace/mentzer-hd run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mentzer-hd", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/mentzer-hd", "run", "start" ]
+
+[services.env]
+PORT = "19030"
+BASE_PATH = "/"
